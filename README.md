@@ -10,7 +10,7 @@ To check your own text, pass the quoted reference and the quoted answer as two a
 ## How verdicts work
 
 1. Pick the reference sentence with the highest overlap in the claim’s unique words and numbers, ignoring case.
-2. Mark the claim unsupported if it contains a number missing from the full reference.
+2. Mark the claim unsupported if it contains a number missing from the best evidence sentence.
 3. Mark the claim unsupported if it uses `not`, `never`, or `no` and the best evidence sentence lacks that word.
 4. Otherwise, use the overlap score. At least 80% is supported, 50% to under 80% is partly supported, and under 50% is unsupported.
 

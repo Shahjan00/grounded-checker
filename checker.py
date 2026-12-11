@@ -21,7 +21,6 @@ def words(text):
 
 
 def check(reference, answer):
-    reference_numbers = numbers(reference)
     reference_sentences = [(sentence, words(sentence)) for sentence in sentences(reference)]
     results = []
 
@@ -38,8 +37,9 @@ def check(reference, answer):
                 evidence_words = sentence_words
                 best_overlap = overlap
 
+        missing_numbers = numbers(claim) - numbers(evidence or "")
         missing_negations = NEGATIONS & (claim_words - evidence_words)
-        if numbers(claim) - reference_numbers or missing_negations or best_overlap < 0.5:
+        if missing_numbers or missing_negations or best_overlap < 0.5:
             verdict = "unsupported"
         elif best_overlap < 0.8:
             verdict = "partly supported"

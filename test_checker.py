@@ -19,3 +19,13 @@ def test_contradiction():
     assert check(reference, answer) == [
         {"claim": answer, "verdict": "unsupported", "evidence": evidence}
     ]
+
+
+def test_number_in_unrelated_reference_sentence():
+    evidence = "Applicants must submit the form within 14 days of receiving the notice."
+    reference = f"{evidence} The office has 30 employees."
+    answer = "Applicants must submit the form within 30 days of receiving the notice."
+
+    assert check(reference, answer) == [
+        {"claim": answer, "verdict": "unsupported", "evidence": evidence}
+    ]
